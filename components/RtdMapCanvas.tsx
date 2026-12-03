@@ -99,6 +99,14 @@ const SERMO_FIT_BOUNDS: L.LatLngBoundsExpression = [
   [-7.818, 110.21],
 ];
 
+const FLOOD_COLOR_BANDS: Array<[number, number, number]> = [
+  [107, 174, 214],
+  [49, 130, 189],
+  [8, 81, 156],
+  [8, 48, 107],
+];
+const RECEDED_FLOOD_COLOR: [number, number, number] = [158, 202, 225];
+
 function resolveGridGeometry(data: RtdDataset) {
   const anyData = data as unknown as Record<string, any>;
 
@@ -230,19 +238,32 @@ export default function RtdMapCanvas({
   const deviceLayerRef = useRef<L.LayerGroup | null>(null);
 
   const offscreenCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const imageOverlayRef = useRef<L.ImageOverlay | null>(null);
+  const floodCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const floodClipPathRef = useRef<Path2D | null>(null);
+  const floodImageDataRef = useRef<ImageData | null>(null);
   const gridGeomRef = useRef(resolveGridGeometry(data));
+  const redrawFloodCanvasRef = useRef<() => void>(() => {});
 
   const villageGroupRef = useRef<L.LayerGroup | null>(null);
   const villageItemsRef = useRef<VillageMarkerItem[]>([]);
 
-  useEffect(() => {
-    gridGeomRef.current = resolveGridGeometry(data);
-  }, [data]);
-
-  // 1. Inisialisasi Map + L.ImageOverlay Berbasis Canvas Geografis
+  // 1. Inisialisasi Map + Canvas genangan yang mengikuti proyeksi Leaflet
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
+
+    const awasGeometry = data.geo.features.find(
+      (feature) => feature.properties?.level === 'Awas'
+    )?.geometry;
+    const awasPolygons =
+      awasGeometry?.type === 'MultiPolygon'
+        ? awasGeometry.coordinates
+        : awasGeometry?.type === 'Polygon'
+          ? [awasGeometry.coordinates]
+          : null;
+
+    if (!awasPolygons) {
+      throw new Error('Geometri batas Awas tidak tersedia untuk merender genangan.');
+    }
 
     const map = L.map(mapContainerRef.current, {
       zoomControl: false,
@@ -255,26 +276,57 @@ export default function RtdMapCanvas({
 
     const geom = resolveGridGeometry(data);
     gridGeomRef.current = geom;
-
     const cols = Math.max(1, geom.maxCol - geom.minCol + 1);
     const rows = Math.max(1, geom.maxRow - geom.minRow + 1);
 
-    const canvas = document.createElement('canvas');
-    canvas.width = cols;
-    canvas.height = rows;
-    offscreenCanvasRef.current = canvas;
+    const gridCanvas = document.createElement('canvas');
+    gridCanvas.width = cols;
+    gridCanvas.height = rows;
+    offscreenCanvasRef.current = gridCanvas;
+    const gridContext = gridCanvas.getContext('2d');
+    floodImageDataRef.current = gridContext?.createImageData(cols, rows) ?? null;
 
-    const overlayBounds: L.LatLngBoundsExpression = [
-      [geom.south, geom.west],
-      [geom.north, geom.east],
-    ];
+    const floodCanvas = document.createElement('canvas');
+    floodCanvas.className = 'leaflet-zoom-hide';
+    floodCanvas.style.position = 'absolute';
+    floodCanvas.style.pointerEvents = 'none';
+    map.getPane('overlayPane')?.appendChild(floodCanvas);
+    floodCanvasRef.current = floodCanvas;
 
-    const overlay = L.imageOverlay(canvas.toDataURL(), overlayBounds, {
-      opacity: 0.88,
-      interactive: false,
-      className: 'crisp-flood-grid',
-    }).addTo(map);
-    imageOverlayRef.current = overlay;
+    const updateFloodViewport = () => {
+      const size = map.getSize();
+      const dpr = window.devicePixelRatio || 1;
+      if (
+        floodCanvas.width !== Math.round(size.x * dpr) ||
+        floodCanvas.height !== Math.round(size.y * dpr)
+      ) {
+        floodCanvas.width = Math.round(size.x * dpr);
+        floodCanvas.height = Math.round(size.y * dpr);
+        floodCanvas.style.width = `${size.x}px`;
+        floodCanvas.style.height = `${size.y}px`;
+      }
+
+      const topLeft = map.containerPointToLayerPoint([0, 0]);
+      L.DomUtil.setPosition(floodCanvas, topLeft);
+
+      const clipPath = new Path2D();
+      for (const polygon of awasPolygons) {
+        for (const ring of polygon) {
+          ring.forEach((coordinate, index) => {
+            const point = map.latLngToContainerPoint([coordinate[1], coordinate[0]]);
+            if (index === 0) clipPath.moveTo(point.x, point.y);
+            else clipPath.lineTo(point.x, point.y);
+          });
+          clipPath.closePath();
+        }
+      }
+      floodClipPathRef.current = clipPath;
+      redrawFloodCanvasRef.current();
+    };
+
+    map.on('move zoom viewreset resize', updateFloodViewport);
+    mapInstanceRef.current = map;
+    updateFloodViewport();
 
     const damIcon = L.divIcon({
       className: 'custom-dam-marker',
@@ -305,8 +357,6 @@ export default function RtdMapCanvas({
       onSelectVillage(null);
     });
 
-    mapInstanceRef.current = map;
-
     const observer = new ResizeObserver(() => {
       map.invalidateSize();
     });
@@ -314,69 +364,93 @@ export default function RtdMapCanvas({
 
     return () => {
       observer.disconnect();
+      map.off('move zoom viewreset resize', updateFloodViewport);
+      floodCanvas.remove();
       map.remove();
       mapInstanceRef.current = null;
-      imageOverlayRef.current = null;
       offscreenCanvasRef.current = null;
+      floodCanvasRef.current = null;
+      floodClipPathRef.current = null;
+      floodImageDataRef.current = null;
+      redrawFloodCanvasRef.current = () => {};
     };
   }, [data, onSelectVillage]);
 
-  // 2. Render Simulasi Genangan ke Offscreen Canvas
+  // 2. Render sel dengan transisi waktu, lalu blur dan klip ke batas Awas
   useEffect(() => {
-    const canvas = offscreenCanvasRef.current;
-    const overlay = imageOverlayRef.current;
-    if (!canvas || !overlay) return;
+    const gridCanvas = offscreenCanvasRef.current;
+    const floodCanvas = floodCanvasRef.current;
+    const map = mapInstanceRef.current;
+    if (!gridCanvas || !floodCanvas || !map) return;
 
-    if (!layers.cells || !data.cells || data.cells.length === 0) {
-      overlay.setOpacity(0);
-      return;
-    }
+    const gridContext = gridCanvas.getContext('2d');
+    const floodContext = floodCanvas.getContext('2d');
+    const image = floodImageDataRef.current;
+    if (!gridContext || !floodContext || !image) return;
 
-    overlay.setOpacity(0.88);
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const geom = gridGeomRef.current;
+    const { data: pixels } = image;
+    const arrivalIndex = scenario === 'PMF' ? 3 : 6;
 
-    const { minCol, minRow } = gridGeomRef.current;
-    const w = canvas.width;
-    const h = canvas.height;
+    const redraw = () => {
+      floodCanvas.style.display = layers.cells ? 'block' : 'none';
+      if (!layers.cells || data.cells.length === 0) return;
 
-    const imgData = ctx.createImageData(w, h);
-    const buf = new Uint32Array(imgData.data.buffer);
+      pixels.fill(0);
+      for (const cell of data.cells) {
+        const encodedArrival = cell[arrivalIndex];
+        if (encodedArrival < 0) continue;
 
-    const COL_RECEDED = 0x78fde6ba;
-    const COL_D2 = 0xc8f8bd38;
-    const COL_D3 = 0xd8c78402;
-    const COL_D5 = 0xe6855907;
-    const COL_DMAX = 0xf26b3008;
+        const arrivalHour = encodedArrival / 10;
+        if (currentHour < arrivalHour) continue;
 
-    const cells = data.cells;
-    const isPMF = scenario === 'PMF';
+        const duration = cell[arrivalIndex + 1];
+        const depthBand = cell[arrivalIndex + 2];
+        const color = currentHour >= arrivalHour + duration
+          ? RECEDED_FLOOD_COLOR
+          : FLOOD_COLOR_BANDS[depthBand];
+        if (!color) continue;
 
-    for (let i = 0; i < cells.length; i++) {
-      const c = cells[i];
-      const tArrive = isPMF ? c[3] : c[6];
-      const tRecede = isPMF ? c[4] : c[7];
-      const depth = isPMF ? c[5] : c[8];
+        const x = cell[0] - geom.minCol;
+        const y = cell[1] - geom.minRow;
+        if (x < 0 || y < 0 || x >= gridCanvas.width || y >= gridCanvas.height) continue;
 
-      if (tArrive < 0 || depth <= 0 || currentHour < tArrive) continue;
+        const fadeIn = Math.min(1, (currentHour - arrivalHour) / 0.35);
+        const isReceded = currentHour >= arrivalHour + duration;
+        const fadeOut = isReceded
+          ? Math.max(0.25, 1 - ((currentHour - arrivalHour - duration) / 3) * 0.75)
+          : 1;
+        const offset = (y * gridCanvas.width + x) * 4;
+        pixels[offset] = color[0];
+        pixels[offset + 1] = color[1];
+        pixels[offset + 2] = color[2];
+        pixels[offset + 3] = Math.round(255 * 0.78 * fadeIn * (isReceded ? fadeOut * 0.5 : 1));
+      }
 
-      const px = c[0] - minCol;
-      const py = c[1] - minRow;
-      if (px < 0 || py < 0 || px >= w || py >= h) continue;
+      gridContext.putImageData(image, 0, 0);
+      const { north, south, west, east } = geom;
+      const topLeft = map.latLngToContainerPoint([north, west]);
+      const bottomRight = map.latLngToContainerPoint([south, east]);
+      const width = bottomRight.x - topLeft.x;
+      const height = bottomRight.y - topLeft.y;
+      const clipPath = floodClipPathRef.current;
+      if (!clipPath || width <= 0 || height <= 0) return;
 
-      let color = COL_D2;
-      if (currentHour >= tRecede) color = COL_RECEDED;
-      else if (depth <= 2) color = COL_D2;
-      else if (depth <= 3) color = COL_D3;
-      else if (depth <= 5) color = COL_D5;
-      else color = COL_DMAX;
+      const dpr = window.devicePixelRatio || 1;
+      floodContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+      floodContext.clearRect(0, 0, floodCanvas.width / dpr, floodCanvas.height / dpr);
+      floodContext.save();
+      floodContext.clip(clipPath, 'evenodd');
+      floodContext.imageSmoothingEnabled = true;
+      floodContext.imageSmoothingQuality = 'high';
+      floodContext.filter = `blur(${Math.max(1, (width / gridCanvas.width) * 0.6)}px)`;
+      floodContext.drawImage(gridCanvas, topLeft.x, topLeft.y, width, height);
+      floodContext.restore();
+    };
 
-      buf[py * w + px] = color;
-    }
-
-    ctx.putImageData(imgData, 0, 0);
-    overlay.setUrl(canvas.toDataURL());
-  }, [data.cells, scenario, currentHour, layers.cells]);
+    redrawFloodCanvasRef.current = redraw;
+    redraw();
+  }, [data, scenario, currentHour, layers.cells]);
 
   // 3. Zoom to Layer
   useEffect(() => {

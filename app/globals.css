@@ -81,12 +81,6 @@
   border-radius: 3px;
 }
 
-/* Ketajaman Kotak Grid Genangan 100m Saat Di-Zoom */
-.crisp-flood-grid {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
 /* Scrollbar Halus */
 ::-webkit-scrollbar {
   width: 6px;
