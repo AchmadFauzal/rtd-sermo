@@ -242,12 +242,12 @@ export function MapLegend({
     items: items.filter((item) => item.group === group),
   })).filter(({ group, items: groupItems }) => groupItems.length > 0 || (group === "HAZARD" && layers.cells));
   const bottomPosition = simulationBarOpen
-    ? "bottom-24 max-[560px]:bottom-[5.5rem]"
+    ? "bottom-24 min-[1320px]:bottom-4 max-[560px]:bottom-[5.5rem]"
     : "bottom-4 max-[560px]:bottom-2";
 
   return (
     <section
-      className={`absolute ${bottomPosition} left-4 z-20 w-[min(31rem,calc(100vw-2rem))] max-h-[min(64dvh,34rem)] overflow-auto rounded-lg border border-slate-200 bg-white/[0.96] shadow-xl backdrop-blur-xs max-[560px]:left-2 max-[560px]:max-w-[calc(100vw-4.75rem)]`}
+      className={`absolute ${bottomPosition} left-4 z-20 w-[min(26rem,calc(100vw-2rem))] max-h-[min(40dvh,24rem)] overflow-auto rounded-lg border border-slate-200 bg-white/[0.96] shadow-xl backdrop-blur-xs max-[560px]:left-2 max-[560px]:max-w-[calc(100vw-4.75rem)]`}
       aria-label="Legenda peta"
     >
       <header

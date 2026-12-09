@@ -434,8 +434,10 @@ export default function DigitalRtdDashboard() {
         {/* BOTTOM-CENTER: Kontrol Pemutar Simulasi Banjir */}
         {simBarOpen && (
           <div
-            className={`absolute bottom-8 z-20 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl shadow-xl px-3.5 py-2 flex items-center gap-2.5 w-[90vw] max-w-[440px] transition-all ${
-              panel ? "left-[315px]" : "left-1/2 -translate-x-1/2"
+            className={`absolute bottom-4 z-20 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl shadow-xl px-3.5 py-2 flex items-center gap-2.5 w-[90vw] max-w-[440px] transition-all ${
+              panel
+                ? "left-[315px] min-[1320px]:left-1/2 min-[1320px]:-translate-x-1/2"
+                : "left-1/2 -translate-x-1/2"
             }`}
           >
             <button

@@ -49,6 +49,7 @@
   border-radius: 10px !important;
   box-shadow: 0 4px 14px rgba(18, 62, 92, 0.12) !important;
   overflow: hidden;
+  margin-bottom: 16px !important;
 }
 
 .leaflet-control-zoom a {
