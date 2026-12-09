@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Data layer peta
+
+Layer infrastruktur, evakuasi, dan survei/referensi dimuat dari GeoJSON di `public/data/layers/`. Kontrol layer dan peta ada di `app/page.tsx` dan `components/RtdMapCanvas.tsx`; susunan legenda dan ikon kartografinya ada di `components/MapLegend.tsx` dan `components/CartographicSymbol.tsx`.
+
+Data jalan, jembatan, bendung, infrastruktur lokal, waduk, sungai, titik kumpul, dan lokasi pengungsian merupakan data referensi yang belum diverifikasi sebagai arahan operasional. `reconstructed_routes.json` berisi relasi evakuasi skematik, bukan rute jalan. `reconstructed_boundary.json` adalah batas banjir rekonstruksi; layer titik BM/CP tidak ditampilkan karena datanya tidak tersedia di aplikasi ini.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

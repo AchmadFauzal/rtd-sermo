@@ -1,0 +1,1332 @@
+{
+  "type": "FeatureCollection",
+  "name": "titik_kumpul",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK2",
+        "title": "Kantor Unit Monitoring Sermo",
+        "desa": "Hargowilis",
+        "kecamatan": "Kokap",
+        "kabupaten": "Kulonprogo",
+        "panjang": "25 m",
+        "lebar": "25 m",
+        "luas": "625 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.127385229819723,
+          -7.827639578559445
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK1",
+        "title": "Masjid Baitul Alfath",
+        "desa": "Hargowilis",
+        "kecamatan": "Kokap",
+        "kabupaten": "Kulonprogo",
+        "panjang": "25 m",
+        "lebar": "25 m",
+        "luas": "625 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.122073296041634,
+          -7.817580004457938
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK3",
+        "title": "SDN Hargorejo",
+        "desa": "Hargorejo",
+        "kecamatan": "Kokap",
+        "kabupaten": "Kulonprogo",
+        "panjang": "110 m",
+        "lebar": "35 m",
+        "luas": "3,850 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.116069914532375,
+          -7.873128323790774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK4",
+        "title": "Masjid Al Barokah Kamal",
+        "desa": "Karangsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.139893386883458,
+          -7.822708804570665
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK5",
+        "title": "Campgrounds Kedungrejo",
+        "desa": "Karangsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "130 m",
+        "lebar": "85 m",
+        "luas": "11,050 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.138442932080139,
+          -7.826794023014117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK8",
+        "title": "Masjid Al Mutaqin",
+        "desa": "Sendangsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.156922172068164,
+          -7.820174471760483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK10",
+        "title": "Kantor Desa Sendangsari",
+        "desa": "Sendangsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "35 m",
+        "luas": "1,750 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.165607246299402,
+          -7.835667203933959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK12",
+        "title": "SDN Ngento",
+        "desa": "Pengasih",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "50 m",
+        "luas": "5,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.156024947835022,
+          -7.84687255944147
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK6",
+        "title": "Masjid Nurul Iman",
+        "desa": "Karangsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.135385021621673,
+          -7.866991112523783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK9",
+        "title": "Masjid Ar Rahman",
+        "desa": "Sendangsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "25 m",
+        "lebar": "25 m",
+        "luas": "625 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.168552111292342,
+          -7.827966937034163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK11",
+        "title": "SMPN 3 Pengasih",
+        "desa": "Sidomulyo",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "135 m",
+        "lebar": "65 m",
+        "luas": "8,775 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.166127740501551,
+          -7.811075690148988
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK13",
+        "title": "SD Negeri Kepek",
+        "desa": "Pengasih",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "75 m",
+        "luas": "7,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.178627415561294,
+          -7.833232617722556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK15",
+        "title": "SMP Muhammadiyah 1 Wates",
+        "desa": "Margosari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "150 m",
+        "lebar": "50 m",
+        "luas": "7,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.164373663674681,
+          -7.858412149734873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK14",
+        "title": "Kantor Desa Margosari",
+        "desa": "Margosari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "35 m",
+        "luas": "1,750 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.174402869507929,
+          -7.855193968826744
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK7",
+        "title": "Kantor Desa Tawangsari",
+        "desa": "Tawangsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.120204648291221,
+          -7.882425794094102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK16",
+        "title": "SD BOPKRI Kalinongko",
+        "desa": "Kedungsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "35 m",
+        "luas": "3,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.175522535612359,
+          -7.871539949557921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK17",
+        "title": "SD Negeri 3 Kalipetir",
+        "desa": "Kedungsari",
+        "kecamatan": "Pengasih",
+        "kabupaten": "Kulonprogo",
+        "panjang": "110 m",
+        "lebar": "60 m",
+        "luas": "6,600 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.191706497174607,
+          -7.86128757312144
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK18",
+        "title": "SD Negeri Sambroto",
+        "desa": "Banyuroto",
+        "kecamatan": "Nanggulan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "105 m",
+        "lebar": "45 m",
+        "luas": "4,725 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.171474330541912,
+          -7.813293114923157
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK20",
+        "title": "SD Kanisius Bonoharjo",
+        "desa": "Demangrejo",
+        "kecamatan": "Sentolo",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "50 m",
+        "luas": "5,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.206886340576673,
+          -7.87786843829261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK19",
+        "title": "SD Negeri Kalimenur",
+        "desa": "Sukoreno",
+        "kecamatan": "Sentolo",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "35 m",
+        "luas": "3,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.209464708213673,
+          -7.867128115607724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK23",
+        "title": "Masjid Kaliwinong",
+        "desa": "Srikayangan",
+        "kecamatan": "Sentolo",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "35 m",
+        "luas": "1,750 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.207625411346513,
+          -7.889899375220097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK21",
+        "title": "Ponpes Assalafiyyah",
+        "desa": "Salamrejo",
+        "kecamatan": "Sentolo",
+        "kabupaten": "Kulonprogo",
+        "panjang": "155 m",
+        "lebar": "75 m",
+        "luas": "11,625 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.229538454176449,
+          -7.876852438922013
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK22",
+        "title": "Masjid Al Miftah",
+        "desa": "Tuksono",
+        "kecamatan": "Sentolo",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.235186805314711,
+          -7.878418490670917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK26",
+        "title": "SD Negeri Terbahsari",
+        "desa": "Wates",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "110 m",
+        "lebar": "40 m",
+        "luas": "4,400 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.152720106088722,
+          -7.852980108978995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK24",
+        "title": "Kantor Desa Giripeni",
+        "desa": "Giripeni",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "60 m",
+        "lebar": "50 m",
+        "luas": "3,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.154160456450981,
+          -7.871795898473525
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK27",
+        "title": "Kantor Desa Triharjo",
+        "desa": "Triharjo",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.136082542264958,
+          -7.876190920487051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK25",
+        "title": "Kantor Desa Bendungan",
+        "desa": "Bendungan",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "60 m",
+        "lebar": "50 m",
+        "luas": "3,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.142596171836814,
+          -7.893416207879715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK28",
+        "title": "Kantor Desa Ngestiharjo",
+        "desa": "Ngestiharjo",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "60 m",
+        "lebar": "55 m",
+        "luas": "3,300 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.13774429474158,
+          -7.901591605852537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK29",
+        "title": "Kantor Desa Kulwaru",
+        "desa": "Kulwaru",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "55 m",
+        "lebar": "50 m",
+        "luas": "2,750 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.125107175663558,
+          -7.897658088688802
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK30",
+        "title": "Kantor Desa Sogan",
+        "desa": "Sogan",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.116367905125159,
+          -7.890865339791206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK31",
+        "title": "Kantor Desa Karangwuni",
+        "desa": "Karangwuni",
+        "kecamatan": "Wates",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.09467527005954,
+          -7.913448324722403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK32",
+        "title": "SD Negeri Gotakan",
+        "desa": "Gotakan",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "55 m",
+        "luas": "5,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.158999099351419,
+          -7.887814678145094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK33",
+        "title": "Kantor Desa Tayuban",
+        "desa": "Tayuban",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "60 m",
+        "lebar": "50 m",
+        "luas": "3,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.152450707827867,
+          -7.905167183028746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK38",
+        "title": "Kantor Desa Bojong",
+        "desa": "Bojong",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "65 m",
+        "lebar": "50 m",
+        "luas": "3,250 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.133845803692878,
+          -7.913594765046889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK39",
+        "title": "Kantor Desa Depok",
+        "desa": "Depok",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "65 m",
+        "lebar": "50 m",
+        "luas": "3,250 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.159097740915442,
+          -7.910797342347315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK34",
+        "title": "Lapangan Djenguk Panjatan",
+        "desa": "Panjatan",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "50 m",
+        "luas": "5,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.169643544186201,
+          -7.908484923763831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK35",
+        "title": "Kantor Desa Cerme",
+        "desa": "Cerme",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "60 m",
+        "lebar": "50 m",
+        "luas": "3,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.177518817053723,
+          -7.898732239057948
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK40",
+        "title": "MI Muhammadiyah Garongan",
+        "desa": "Garongan",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "50 m",
+        "luas": "5,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.128590314541256,
+          -7.927991833699061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK36",
+        "title": "Kantor Desa Krembangan",
+        "desa": "Krembangan",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "55 m",
+        "lebar": "50 m",
+        "luas": "2,750 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.190092362436317,
+          -7.89840403855753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK37",
+        "title": "Kantor Desa Kanoman",
+        "desa": "Kanoman",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "65 m",
+        "lebar": "50 m",
+        "luas": "3,250 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.167611057198968,
+          -7.913238373174567
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK41",
+        "title": "SD Negeri Pleret Kidul",
+        "desa": "Pleret",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "50 m",
+        "luas": "5,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.146992432790256,
+          -7.934704841718682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK42",
+        "title": "SD Negeri Bugel",
+        "desa": "Bugel",
+        "kecamatan": "Panjatan",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "50 m",
+        "luas": "5,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.16439819370089,
+          -7.94096286316739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK43",
+        "title": "Masjid Al Hidayah Kalangan",
+        "desa": "Bumirejo",
+        "kecamatan": "Lendah",
+        "kabupaten": "Kulonprogo",
+        "panjang": "65 m",
+        "lebar": "55 m",
+        "luas": "3,575 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.187914750481269,
+          -7.917203775664156
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK44",
+        "title": "Kantor Desa Wahyuharjo",
+        "desa": "Wahyuharjo",
+        "kecamatan": "Lendah",
+        "kabupaten": "Kulonprogo",
+        "panjang": "65 m",
+        "lebar": "50 m",
+        "luas": "3,250 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.194442362645347,
+          -7.928630870129609
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK45",
+        "title": "SMK Muhammadiyah 1 Lendah",
+        "desa": "Jatirejo",
+        "kecamatan": "Lendah",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "52 m",
+        "luas": "5,200 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.237213473434807,
+          -7.935594478165143
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK46",
+        "title": "SD Negeri Patuk",
+        "desa": "Tirtorahayu",
+        "kecamatan": "Galur",
+        "kabupaten": "Kulonprogo",
+        "panjang": "105 m",
+        "lebar": "55 m",
+        "luas": "5,775 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.187397956093875,
+          -7.940167273078789
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK47",
+        "title": "Lapangan Ngremang",
+        "desa": "Karangsewu",
+        "kecamatan": "Galur",
+        "kabupaten": "Kulonprogo",
+        "panjang": "110 m",
+        "lebar": "65 m",
+        "luas": "7,150 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.190241776769852,
+          -7.951912842668494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK48",
+        "title": "Masjid Al Ishlah Gandu",
+        "desa": "Nomporejo",
+        "kecamatan": "Galur",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.209995786952064,
+          -7.955062270942554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK49",
+        "title": "Lapangan Bola",
+        "desa": "Kranggan",
+        "kecamatan": "Galur",
+        "kabupaten": "Kulonprogo",
+        "panjang": "150 m",
+        "lebar": "75 m",
+        "luas": "11,250 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.214773099310662,
+          -7.961918207811683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK50",
+        "title": "Kantor Desa Banaran",
+        "desa": "Banaran",
+        "kecamatan": "Galur",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.214989433968711,
+          -7.96266028656889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK51",
+        "title": "Kantor Desa Brosot",
+        "desa": "Brosot",
+        "kecamatan": "Galur",
+        "kabupaten": "Kulonprogo",
+        "panjang": "75 m",
+        "lebar": "60 m",
+        "luas": "4,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.239346191248231,
+          -7.940129830451316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK55",
+        "title": "Kantor Desa Kulur",
+        "desa": "Kulur",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.105193456838293,
+          -7.873485132957316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK56",
+        "title": "SD Negeri Trukan",
+        "desa": "Kaligintung",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "50 m",
+        "luas": "5,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.094980160270538,
+          -7.881738949930844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK53",
+        "title": "Kantor Desa Kedundang",
+        "desa": "Kedundang",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.102925294211786,
+          -7.886359701495851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK54",
+        "title": "Kantor Desa Demen",
+        "desa": "Demen",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.09864478909482,
+          -7.885916373022331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK57",
+        "title": "Kantor Desa Temon Wetan",
+        "desa": "Temon Wetan",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.079246833900058,
+          -7.879723931701622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK52",
+        "title": "Kantor Desa Plumbon",
+        "desa": "Plumbon",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.104417194373895,
+          -7.897017351817891
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK60",
+        "title": "Kantor Desa Temon Kulon",
+        "desa": "Temon Kulon",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "55 m",
+        "lebar": "50 m",
+        "luas": "2,750 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.075354600075315,
+          -7.8801314079845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK58",
+        "title": "Kantor Desa Kalidengen",
+        "desa": "Kalidengen",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "45 m",
+        "luas": "2,250 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.080461289352044,
+          -7.892506441065862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK62",
+        "title": "SD Ma'arif Nurul Jannah",
+        "desa": "Janten",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "100 m",
+        "lebar": "40 m",
+        "luas": "4,000 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.064487319080712,
+          -7.880396712114364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK61",
+        "title": "Kantor Desa Kebonrejo",
+        "desa": "Kebonrejo",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.071444544000585,
+          -7.880394096459081
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK64",
+        "title": "Kantor Desa Karangwuluh",
+        "desa": "Karangwuluh",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.05806515816424,
+          -7.872423233837417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK59",
+        "title": "Kantor Desa Glagah",
+        "desa": "Glagah",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "55 m",
+        "lebar": "50 m",
+        "luas": "2,750 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.072745759700112,
+          -7.902971933645718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK63",
+        "title": "Kantor Desa Palihan",
+        "desa": "Palihan",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.057326400719845,
+          -7.886241448453907
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK65",
+        "title": "Kantor Desa Sindutan",
+        "desa": "Sindutan",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.048038302242617,
+          -7.886075726976705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kode": "TK66",
+        "title": "Kantor Desa Jangkaran",
+        "desa": "Jangkaran",
+        "kecamatan": "Temon",
+        "kabupaten": "Kulonprogo",
+        "panjang": "50 m",
+        "lebar": "50 m",
+        "luas": "2,500 m²"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.039922356831724,
+          -7.885044229270974
+        ]
+      }
+    }
+  ]
+}

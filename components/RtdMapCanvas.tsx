@@ -4,6 +4,8 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { RtdDataset, ScenarioType, VillageRawTuple } from '../types/rtd';
+import type { CartographicSymbolDefinition } from './CartographicSymbol';
+import { LEGEND_DEFINITIONS } from './MapLegend';
 
 export type BasemapKey =
   | 'osmfr'
@@ -26,7 +28,32 @@ export interface MapLayerFlags {
   kontur: boolean;
   cells: boolean;
   villages: boolean;
+  dam: boolean;
+  roads: boolean;
+  bridges: boolean;
+  weirs: boolean;
+  infrastructure: boolean;
+  reservoir: boolean;
+  rivers: boolean;
+  assemblyPoints: boolean;
+  shelters: boolean;
+  evacuationRoutes: boolean;
+  administrativeBoundary: boolean;
+  reconstructedBoundary: boolean;
 }
+
+type ReferenceLayerKey =
+  | 'roads'
+  | 'bridges'
+  | 'weirs'
+  | 'infrastructure'
+  | 'reservoir'
+  | 'rivers'
+  | 'assemblyPoints'
+  | 'shelters'
+  | 'evacuationRoutes'
+  | 'administrativeBoundary'
+  | 'reconstructedBoundary';
 
 interface RtdMapCanvasProps {
   data: RtdDataset;
@@ -106,6 +133,26 @@ const FLOOD_COLOR_BANDS: Array<[number, number, number]> = [
   [8, 48, 107],
 ];
 const RECEDED_FLOOD_COLOR: [number, number, number] = [158, 202, 225];
+
+function getLegendPointSymbol(key: keyof MapLayerFlags) {
+  const symbol = LEGEND_DEFINITIONS.find((definition) => definition.key === key)?.symbol;
+  if (!symbol || symbol.kind !== 'point') {
+    throw new Error(`Simbol titik legenda tidak tersedia untuk layer ${key}`);
+  }
+  return symbol;
+}
+
+function createPointSymbolIcon(symbol: Extract<CartographicSymbolDefinition, { kind: 'point' }>) {
+  const size = 24;
+  const html = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path d="${symbol.path}" fill="${symbol.color}" fill-rule="${symbol.fillRule ?? 'nonzero'}" stroke="${symbol.haloColor ?? '#ffffff'}" stroke-width="${symbol.haloWidth ?? 1.5}" paint-order="stroke"/></svg>`;
+
+  return L.divIcon({
+    className: 'cartographic-point-icon',
+    html,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+  });
+}
 
 function resolveGridGeometry(data: RtdDataset) {
   const anyData = data as unknown as Record<string, any>;
@@ -236,6 +283,9 @@ export default function RtdMapCanvas({
   const labelOverlayRef = useRef<L.TileLayer | null>(null);
   const geoLayerRef = useRef<L.GeoJSON | null>(null);
   const deviceLayerRef = useRef<L.LayerGroup | null>(null);
+  const damLayerRef = useRef<L.LayerGroup | null>(null);
+  const referenceLayersRef = useRef<Partial<Record<ReferenceLayerKey, L.GeoJSON>>>({});
+  const [referenceLayersReady, setReferenceLayersReady] = React.useState(false);
 
   const offscreenCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const floodCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -269,6 +319,10 @@ export default function RtdMapCanvas({
       zoomControl: false,
       preferCanvas: true,
     });
+
+    map.createPane('referencePane');
+    const referencePane = map.getPane('referencePane');
+    if (referencePane) referencePane.style.zIndex = '420';
 
     map.fitBounds(SERMO_FIT_BOUNDS, { padding: [20, 20], maxZoom: 13 });
     L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -328,30 +382,16 @@ export default function RtdMapCanvas({
     mapInstanceRef.current = map;
     updateFloodViewport();
 
-    const damIcon = L.divIcon({
-      className: 'custom-dam-marker',
-      html: `
-        <div style="position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center;">
-          <div style="position:absolute;inset:0;border-radius:9999px;background:rgba(18,62,92,0.22);border:1.5px solid rgba(18,62,92,0.55);"></div>
-          <div style="width:20px;height:20px;border-radius:9999px;background:#123e5c;border:2px solid #ffffff;box-shadow:0 3px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-            </svg>
-          </div>
-        </div>
-      `,
-      iconSize: [30, 30],
-      iconAnchor: [15, 15],
-    });
+    const damIcon = createPointSymbolIcon(getLegendPointSymbol('dam'));
 
+    const damLayer = L.layerGroup();
     L.marker(data.dam, { icon: damIcon })
-      .addTo(map)
+      .addTo(damLayer)
       .bindTooltip('Bendungan Sermo (Titik Awal Dam-Break)', {
         direction: 'top',
         offset: [0, -14],
       });
+    damLayerRef.current = damLayer;
 
     map.on('click', () => {
       onSelectVillage(null);
@@ -373,8 +413,203 @@ export default function RtdMapCanvas({
       floodClipPathRef.current = null;
       floodImageDataRef.current = null;
       redrawFloodCanvasRef.current = () => {};
+      damLayerRef.current = null;
     };
   }, [data, onSelectVillage]);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const damLayer = damLayerRef.current;
+    if (!map || !damLayer) return;
+    if (layers.dam) damLayer.addTo(map);
+    else damLayer.remove();
+  }, [layers.dam]);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    let cancelled = false;
+    const loadCollection = async (path: string): Promise<GeoJSON.FeatureCollection> => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(`HTTP ${response.status} saat memuat ${path}`);
+      return response.json() as Promise<GeoJSON.FeatureCollection>;
+    };
+    const collectionForKinds = (
+      collection: GeoJSON.FeatureCollection,
+      kinds: string[],
+    ): GeoJSON.FeatureCollection => ({
+      type: 'FeatureCollection',
+      features: collection.features.filter((feature) =>
+        kinds.includes(String(feature.properties?.kind ?? '')),
+      ),
+    });
+    const makeLayer = (
+      collection: GeoJSON.FeatureCollection,
+      color: string,
+      options: {
+        weight?: number;
+        dashArray?: string;
+        fillColor?: string;
+        fillOpacity?: number;
+        radius?: number;
+        pointSymbol?: Extract<CartographicSymbolDefinition, { kind: 'point' }>;
+      } = {},
+    ) =>
+      L.geoJSON(collection, {
+        pane: 'referencePane',
+        style: {
+          color,
+          weight: options.weight ?? 2,
+          dashArray: options.dashArray,
+          fillColor: options.fillColor ?? color,
+          fillOpacity: options.fillOpacity ?? 0.12,
+        },
+        pointToLayer: (_feature, latlng) =>
+          options.pointSymbol
+            ? L.marker(latlng, {
+                pane: 'referencePane',
+                icon: createPointSymbolIcon(options.pointSymbol),
+              })
+            : L.circleMarker(latlng, {
+                pane: 'referencePane',
+                radius: options.radius ?? 6,
+                color: '#ffffff',
+                weight: 1.5,
+                fillColor: color,
+                fillOpacity: 0.95,
+              }),
+        onEachFeature: (feature, layer) => {
+          const properties = feature.properties ?? {};
+          const name = String(
+            properties.name ?? properties.title ?? properties.waterway ?? 'Fitur referensi',
+          );
+          const code = properties.code ?? properties.kode;
+          const tooltip = document.createElement('span');
+          tooltip.textContent = code ? `${String(code)} — ${name}` : name;
+          layer.bindTooltip(tooltip);
+        },
+      });
+
+    Promise.all([
+      loadCollection('/data/layers/map_reference.json'),
+      loadCollection('/data/layers/sungai.json'),
+      loadCollection('/data/layers/titik_kumpul.json'),
+      loadCollection('/data/layers/pengungsian.json'),
+      loadCollection('/data/layers/reconstructed_routes.json'),
+      loadCollection('/data/layers/reconstructed_boundary.json'),
+    ])
+      .then(([references, rivers, assemblyPoints, shelters, routes, reconstructedBoundary]) => {
+        if (cancelled || !mapInstanceRef.current) return;
+
+        const riverFeatures = rivers.features.map((feature) => ({
+          ...feature,
+          properties: { ...feature.properties, kind: 'REFERENCE_RIVER' },
+        }));
+        const withKind = (
+          collection: GeoJSON.FeatureCollection,
+          kind: string,
+        ): GeoJSON.FeatureCollection => ({
+          type: 'FeatureCollection',
+          features: collection.features
+            .filter(
+              (feature) =>
+                feature.geometry?.type === 'Point' &&
+                feature.geometry.coordinates.length === 2 &&
+                feature.geometry.coordinates.every(Number.isFinite),
+            )
+            .map((feature) => ({
+              ...feature,
+              properties: { ...feature.properties, kind },
+            })),
+        });
+
+        referenceLayersRef.current = {
+          roads: makeLayer(collectionForKinds(references, ['REFERENCE_ROAD']), '#b46f00', {
+            weight: 3,
+          }),
+          bridges: makeLayer(collectionForKinds(references, ['REFERENCE_BRIDGE']), '#705080', {
+            radius: 7,
+            pointSymbol: getLegendPointSymbol('bridges'),
+          }),
+          weirs: makeLayer(collectionForKinds(references, ['REFERENCE_WEIR']), '#28766d', {
+            radius: 7,
+            pointSymbol: getLegendPointSymbol('weirs'),
+          }),
+          infrastructure: makeLayer(
+            collectionForKinds(references, ['REFERENCE_INFRASTRUCTURE']),
+            '#4b555a',
+            { radius: 6, pointSymbol: getLegendPointSymbol('infrastructure') },
+          ),
+          reservoir: makeLayer(collectionForKinds(references, ['REFERENCE_RESERVOIR']), '#2f91b8', {
+            weight: 2,
+            fillColor: '#2f91b8',
+            fillOpacity: 0.3,
+          }),
+          rivers: makeLayer({ type: 'FeatureCollection', features: riverFeatures }, '#187ba8', {
+            weight: 2.5,
+          }),
+          assemblyPoints: makeLayer(withKind(assemblyPoints, 'ASSEMBLY_POINT'), '#00639a', {
+            radius: 7,
+            pointSymbol: getLegendPointSymbol('assemblyPoints'),
+          }),
+          shelters: makeLayer(withKind(shelters, 'SHELTER'), '#672d73', {
+            radius: 7,
+            pointSymbol: getLegendPointSymbol('shelters'),
+          }),
+          evacuationRoutes: makeLayer(
+            collectionForKinds(routes, ['RECONSTRUCTED_EVACUATION_LINK']),
+            '#147d55',
+            { weight: 3, dashArray: '7 5' },
+          ),
+          administrativeBoundary: makeLayer(
+            collectionForKinds(references, ['REFERENCE_BOUNDARY']),
+            '#65716b',
+            { weight: 2, dashArray: '6 4', fillOpacity: 0 },
+          ),
+          reconstructedBoundary: makeLayer(
+            collectionForKinds(reconstructedBoundary, ['RECONSTRUCTED_BOUNDARY']),
+            '#a31e67',
+            { weight: 2.5, dashArray: '7 4', fillColor: '#c23c83', fillOpacity: 0.12 },
+          ),
+        };
+        setReferenceLayersReady(true);
+      })
+      .catch((error: unknown) => {
+        console.error('Gagal memuat layer infrastruktur, evakuasi, dan referensi:', error);
+      });
+
+    return () => {
+      cancelled = true;
+      Object.values(referenceLayersRef.current).forEach((layer) => layer?.remove());
+      referenceLayersRef.current = {};
+    };
+  }, []);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !referenceLayersReady) return;
+
+    const visibility: Array<[ReferenceLayerKey, boolean]> = [
+      ['roads', layers.roads],
+      ['bridges', layers.bridges],
+      ['weirs', layers.weirs],
+      ['infrastructure', layers.infrastructure],
+      ['reservoir', layers.reservoir],
+      ['rivers', layers.rivers],
+      ['assemblyPoints', layers.assemblyPoints],
+      ['shelters', layers.shelters],
+      ['evacuationRoutes', layers.evacuationRoutes],
+      ['administrativeBoundary', layers.administrativeBoundary],
+      ['reconstructedBoundary', layers.reconstructedBoundary],
+    ];
+    visibility.forEach(([key, visible]) => {
+      const layer = referenceLayersRef.current[key];
+      if (!layer) return;
+      if (visible) layer.addTo(map);
+      else layer.remove();
+    });
+  }, [layers, referenceLayersReady]);
 
   // 2. Render sel dengan transisi waktu, lalu blur dan klip ke batas Awas
   useEffect(() => {

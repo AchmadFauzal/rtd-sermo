@@ -4,12 +4,9 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
 import {
-  ChevronDown,
-  ChevronUp,
   FileText,
   Home,
   Info,
-  Layers3,
   LocateFixed,
   MapPin,
   Pause,
@@ -24,6 +21,8 @@ import {
 } from "lucide-react";
 import { RtdDataset, ScenarioType, VillageRawTuple } from "../types/rtd";
 import type { BasemapKey, MapLayerFlags } from "../components/RtdMapCanvas";
+import { LayerManager } from "../components/LayerManager";
+import { MapLegend } from "../components/MapLegend";
 
 const RtdMapCanvas = dynamic(() => import("../components/RtdMapCanvas"), {
   ssr: false,
@@ -42,18 +41,28 @@ type SidePanelMode =
   | { type: "data" }
   | null;
 
-const BASEMAP_OPTIONS: Array<{ value: BasemapKey; label: string; detail: string }> = [
-  { value: "osmfr", label: "OSM Prancis", detail: "Peta kontur & jalan · OSM France" },
-  { value: "esri_topo", label: "Topografi (Esri)", detail: "Topografi & hidrografi · Esri" },
-  { value: "opentopo", label: "OpenTopoMap", detail: "Kontur elevasi & relief · OSM" },
-  { value: "esri_imagery", label: "Citra Satelit (Esri)", detail: "Citra satelit · Esri" },
-  { value: "esri_streets", label: "Peta Jalan (Esri)", detail: "Jalan & navigasi · Esri" },
-  { value: "esri_gray", label: "Abu-abu Terang (Esri)", detail: "Tampilan operasional · Esri" },
-  { value: "esri_dark", label: "Abu-abu Gelap (Esri)", detail: "Kanvas gelap · Esri" },
-  { value: "esri_shaded", label: "Relief Bayangan (Esri)", detail: "Shaded relief · Esri" },
-  { value: "esri_terrain", label: "Medan / Terrain (Esri)", detail: "Terrain base · Esri" },
-  { value: "esri_natgeo", label: "National Geographic (Esri)", detail: "NatGeo world map · Esri" },
-];
+const INITIAL_LAYERS: MapLayerFlags = {
+  roadOverlay: true,
+  labelOverlay: true,
+  batasAwas: true,
+  batasSiaga: true,
+  batasWaspada: true,
+  kontur: true,
+  cells: true,
+  villages: true,
+  dam: true,
+  roads: true,
+  bridges: true,
+  weirs: true,
+  infrastructure: true,
+  reservoir: true,
+  rivers: true,
+  assemblyPoints: true,
+  shelters: true,
+  evacuationRoutes: false,
+  administrativeBoundary: true,
+  reconstructedBoundary: false,
+};
 
 export default function DigitalRtdDashboard() {
   const [data, setData] = useState<RtdDataset | null>(null);
@@ -73,16 +82,7 @@ export default function DigitalRtdDashboard() {
   const [panel, setPanel] = useState<SidePanelMode>(null);
   const [deviceLocation, setDeviceLocation] = useState<[number, number] | undefined>();
 
-  const [layers, setLayers] = useState<MapLayerFlags>({
-    roadOverlay: true,
-    labelOverlay: true,
-    batasAwas: true,
-    batasSiaga: true,
-    batasWaspada: true,
-    kontur: true,
-    cells: true,
-    villages: true,
-  });
+  const [layers, setLayers] = useState<MapLayerFlags>(INITIAL_LAYERS);
 
   const searchRef = useRef<HTMLDivElement>(null);
 
@@ -364,122 +364,17 @@ export default function DigitalRtdDashboard() {
           }`}
         >
           <div className="relative">
-            <div className="flex items-center gap-2">
-              {layersOpen && (
-                <span className="px-3 py-1.5 rounded-lg bg-slate-900/90 text-white text-xs font-semibold shadow-md">
-                  Layer & peta dasar
-                </span>
-              )}
-              <button
-                type="button"
-                onClick={() => setLayersOpen(!layersOpen)}
-                className="flex items-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-[#123e5c] px-3.5 py-2 rounded-xl shadow-md text-xs font-bold"
-              >
-                <Layers3 size={17} />
-                <span>Layer</span>
-              </button>
-            </div>
-
-            {layersOpen && (
-              <div className="mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-2xl p-3.5 text-xs max-h-[calc(100vh-140px)] overflow-y-auto">
-                <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
-                  <div>
-                    <strong className="block text-[#123e5c]">Layer & peta dasar</strong>
-                    <small className="text-[11px] text-slate-500">
-                      Pilih peta dasar topografi & aktifkan layer batas
-                    </small>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setLayersOpen(false)}
-                    className="p-1 text-slate-400 hover:text-slate-700"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                {/* BAGIAN 1: PILIHAN PETA DASAR TOPOGRAFI */}
-                <div className="mb-3">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#123e5c] mb-1.5">
-                    Peta Dasar
-                  </div>
-                  <div className="space-y-1 max-h-44 overflow-y-auto pr-1">
-                    {BASEMAP_OPTIONS.map((bm) => (
-                      <label
-                        key={bm.value}
-                        className={`flex items-center gap-2.5 p-1.5 rounded-lg cursor-pointer ${
-                          basemap === bm.value ? "bg-slate-100" : "hover:bg-slate-50"
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="basemap"
-                          checked={basemap === bm.value}
-                          onChange={() => setBasemap(bm.value)}
-                          className="accent-[#075985]"
-                        />
-                        <div>
-                          <strong className="block text-xs text-slate-800">{bm.label}</strong>
-                          <small className="block text-[10px] text-slate-500">{bm.detail}</small>
-                        </div>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                {/* BAGIAN 2: LAYER & BATAS WILAYAH DENGAN TOGGLE SWITCH ON/OFF */}
-                <div className="pt-2.5 border-t border-slate-200">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#123e5c] mb-2">
-                    Layer & Batas Wilayah
-                  </div>
-                  <div className="space-y-1.5 font-sans text-xs text-slate-700">
-                    {[
-                      { key: "roadOverlay", label: "Jalan (overlay)" },
-                      { key: "labelOverlay", label: "Nama tempat (overlay)" },
-                      { key: "batasAwas", label: "Batas Awas (merah)" },
-                      { key: "batasSiaga", label: "Batas Siaga (kuning)" },
-                      { key: "batasWaspada", label: "Batas Waspada 2 (biru)" },
-                      { key: "kontur", label: "Kontur (interval 30 m, tebal = 150 m)" },
-                      { key: "cells", label: "Simulasi genangan (sel 100 m)" },
-                      { key: "villages", label: "Titik desa / dukuh terdampak" },
-                    ].map((item) => {
-                      const active = layers[item.key as keyof MapLayerFlags];
-                      return (
-                        <div
-                          key={item.key}
-                          onClick={() =>
-                            setLayers((prev) => ({ ...prev, [item.key]: !active }))
-                          }
-                          className="flex items-center justify-between gap-3 py-1.5 px-1.5 rounded-lg hover:bg-slate-50 cursor-pointer select-none"
-                        >
-                          <span className="font-medium text-xs text-slate-700 leading-snug">
-                            {item.label}
-                          </span>
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked={active}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setLayers((prev) => ({ ...prev, [item.key]: !active }));
-                            }}
-                            className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none ${
-                              active ? "bg-[#0284c7]" : "bg-slate-300"
-                            }`}
-                          >
-                            <span
-                              className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform duration-200 ${
-                                active ? "translate-x-[18px]" : "translate-x-[3px]"
-                              }`}
-                            />
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
+            <LayerManager
+              open={layersOpen}
+              onOpenChange={setLayersOpen}
+              basemap={basemap}
+              onBasemapChange={setBasemap}
+              layers={layers}
+              onToggleLayer={(key) =>
+                setLayers((previous) => ({ ...previous, [key]: !previous[key] }))
+              }
+              onResetLayers={() => setLayers(INITIAL_LAYERS)}
+            />
           </div>
 
           {/* Bar Vertikal Aksi Peta */}
@@ -529,64 +424,12 @@ export default function DigitalRtdDashboard() {
           layers={layers}
         />
 
-        {/* BOTTOM-LEFT: LEGENDA */}
-        <div className="absolute bottom-8 left-3 z-20 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl shadow-lg w-72 overflow-hidden text-xs">
-          <button
-            type="button"
-            onClick={() => setLegendOpen(!legendOpen)}
-            className="w-full px-3.5 py-2.5 flex items-center justify-between font-extrabold tracking-wide uppercase text-[11px] text-[#123e5c] bg-white hover:bg-slate-50"
-          >
-            <span>LEGENDA</span>
-            {legendOpen ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
-          </button>
-
-          {legendOpen && (
-            <div className="px-3.5 pb-3 pt-1 border-t border-slate-100 space-y-2 text-[11px]">
-              <div className="font-bold text-slate-700">Tinggi genangan maks</div>
-              <div className="grid grid-cols-2 gap-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-xs bg-[#94a3b8]/45 shrink-0" />
-                  <span>Belum tergenang</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-xs bg-[#6baed6] shrink-0" />
-                  <span>≤ 2 m</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-xs bg-[#3182bd] shrink-0" />
-                  <span>&lt; 3 m</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-xs bg-[#08519c] shrink-0" />
-                  <span>≤ 5 m</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-xs bg-[#08306b] shrink-0" />
-                  <span>&gt; 5 m</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-xs bg-[#dbe9f5] border border-dashed border-[#6baed6] shrink-0" />
-                  <span>Sudah surut</span>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-slate-100 space-y-1 text-[10.5px] text-slate-600">
-                <div className="flex items-center gap-2">
-                  <span className="w-3.5 h-0.5 bg-[#854d0e] inline-block shrink-0" />
-                  <span>Garis cokelat = kontur (30 m / 150 m)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#1e293b] border-2 border-[#eab308] shrink-0" />
-                  <span>Tepi kuning = Zona Bahaya 1</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#1e293b] border-2 border-[#f97316] shrink-0" />
-                  <span>Tepi oranye = Zona Bahaya 2</span>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
+        <MapLegend
+          layers={layers}
+          open={legendOpen}
+          simulationBarOpen={simBarOpen}
+          onToggle={() => setLegendOpen((value) => !value)}
+        />
 
         {/* BOTTOM-CENTER: Kontrol Pemutar Simulasi Banjir */}
         {simBarOpen && (
