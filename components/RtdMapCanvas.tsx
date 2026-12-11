@@ -390,6 +390,7 @@ export default function RtdMapCanvas({
       .bindTooltip('Bendungan Sermo (Titik Awal Dam-Break)', {
         direction: 'top',
         offset: [0, -14],
+        sticky: true,
       });
     damLayerRef.current = damLayer;
 
@@ -468,11 +469,13 @@ export default function RtdMapCanvas({
         pointToLayer: (_feature, latlng) =>
           options.pointSymbol
             ? L.marker(latlng, {
-                pane: 'referencePane',
+                pane: 'markerPane',
+                interactive: true,
                 icon: createPointSymbolIcon(options.pointSymbol),
               })
             : L.circleMarker(latlng, {
-                pane: 'referencePane',
+                pane: 'markerPane',
+                interactive: true,
                 radius: options.radius ?? 6,
                 color: '#ffffff',
                 weight: 1.5,
@@ -487,7 +490,7 @@ export default function RtdMapCanvas({
           const code = properties.code ?? properties.kode;
           const tooltip = document.createElement('span');
           tooltip.textContent = code ? `${String(code)} — ${name}` : name;
-          layer.bindTooltip(tooltip);
+          layer.bindTooltip(tooltip, { direction: 'top', sticky: true });
         },
       });
 
@@ -891,14 +894,17 @@ export default function RtdMapCanvas({
         fillOpacity: 0.88,
       });
 
-      marker.bindTooltip(
-        `<div style="font-family:system-ui,sans-serif;font-size:12px;line-height:1.4;">
-          <strong>${code} — ${name}</strong><br/>
-          Tiba: ${arriveHour} jam | Surut: ${recedeHour} jam<br/>
-          Terdampak: ${totalPop.toLocaleString('id-ID')} jiwa
-        </div>`,
-        { direction: 'top' }
+      const tooltip = document.createElement('div');
+      const heading = document.createElement('strong');
+      heading.textContent = `${code} — ${name}`;
+      tooltip.append(
+        heading,
+        document.createElement('br'),
+        document.createTextNode(`Tiba: ${arriveHour} jam | Surut: ${recedeHour} jam`),
+        document.createElement('br'),
+        document.createTextNode(`Terdampak: ${totalPop.toLocaleString('id-ID')} jiwa`),
       );
+      marker.bindTooltip(tooltip, { direction: 'top', sticky: true });
 
       marker.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
@@ -1030,7 +1036,7 @@ export default function RtdMapCanvas({
       fillColor: '#0076ad',
       fillOpacity: 1,
     })
-      .bindTooltip('Lokasi perangkat Anda')
+      .bindTooltip('Lokasi perangkat Anda', { direction: 'top', sticky: true })
       .addTo(group);
 
     map.flyTo([deviceLocation[1], deviceLocation[0]], 14, { duration: 0.6 });
